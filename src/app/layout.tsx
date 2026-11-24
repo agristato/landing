@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Sen } from "next/font/google";
 import "./globals.css";
 import { PostHogProvider } from "@/components/PostHogProvider";
@@ -9,7 +9,7 @@ import { PostHogProvider } from "@/components/PostHogProvider";
 const sen = Sen({
   variable: "--font-sen",
   subsets: ["latin"],
-  weight: ["400", "700", "800"],
+  weight: ["700"],
 });
 
 const geistSans = Geist({
@@ -22,7 +22,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const TITLE = "Agristato | Calagem e adubação por talhão";
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#fbfdfc",
+  colorScheme: "light",
+};
+
+const TITLE ="Agristato | Calagem e adubação por talhão";
 const DESCRIPTION =
   "Recomendação de calagem e adubação por talhão, com fórmulas citadas e cada passo do cálculo à vista. Para consultorias e empresas que planejam a safra.";
 

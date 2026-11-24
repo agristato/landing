@@ -1,160 +1,150 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Política de Privacidade | Agristato",
+  robots: { index: true, follow: true },
+};
+
+const H2 = "text-xl font-medium text-ink mb-3";
+const LIST = "list-disc space-y-1 pl-6";
 
 export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen w-full bg-parchment text-ink">
-      <header className="max-w-4xl mx-auto px-4 md:px-8 py-8">
-        <Link href="/" className="inline-flex items-center gap-2.5">
-          <Image src="/logo.svg" alt="Agristato" width={40} height={40} className="w-8 h-8 md:w-10 md:h-10" />
-          <span className="font-logo font-bold text-xl md:text-2xl text-forest tracking-tight">
+      <header className="mx-auto max-w-4xl px-6 py-8">
+        <Link href="/" className="inline-flex min-h-11 items-center gap-2.5">
+          <Image src="/logo.svg" alt="" width={40} height={40} className="h-8 w-8 md:h-10 md:w-10" />
+          <span className="font-logo text-xl font-bold tracking-tight text-forest-700 md:text-2xl" translate="no">
             Agristato
           </span>
         </Link>
       </header>
 
-      <main className="px-4 pb-16">
-        <div className="max-w-4xl mx-auto bg-white border border-parchment-300 rounded-2xl p-6 md:p-10 lg:p-12">
-          <span className="font-data text-xs text-forest uppercase tracking-wider">Legal</span>
-          <h1 className="text-2xl md:text-3xl lg:text-4xl font-display font-extrabold text-ink mt-2 mb-6">
-            Política de Privacidade
-          </h1>
+      <main id="conteudo" className="px-6 pb-16">
+        <div className="mx-auto max-w-4xl rounded-2xl border border-line bg-white p-6 md:p-10 lg:p-12">
+          <p className="text-[13px] font-medium text-muted">Legal</p>
+          <h1 className="mt-2 mb-6 text-3xl md:text-4xl">Política de Privacidade</h1>
 
-          <div className="space-y-6 text-ink/65 font-sans">
-            <p className="text-sm text-ink/40 font-data">
-              Última atualização: {new Date().toLocaleDateString("pt-BR")}
-            </p>
+          <div className="space-y-6 text-ink-2">
+            <p className="num text-sm text-muted">Última atualização: 24/11/2026</p>
 
             <section>
-              <h2 className="text-xl font-semibold font-display text-ink mb-3">1. Informações Gerais</h2>
+              <h2 className={H2}>1. Informações gerais</h2>
               <p>
-                A Agristato (&quot;nós&quot;, &quot;nosso&quot; ou &quot;empresa&quot;) respeita a
-                sua privacidade e está comprometida em proteger seus dados pessoais. Esta Política
-                de Privacidade descreve como coletamos, usamos, armazenamos e protegemos suas
-                informações de acordo com a Lei Geral de Proteção de Dados (LGPD - Lei nº
-                13.709/2018).
+                A Agristato (&quot;nós&quot;) respeita a sua privacidade e protege seus dados
+                pessoais de acordo com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).
+                Esta política descreve o que coletamos neste site, para que usamos e quais são os
+                seus direitos.
               </p>
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold font-display text-ink mb-3">2. Dados Coletados</h2>
-              <p className="mb-2">Coletamos as seguintes informações:</p>
-              <ul className="list-disc list-inside space-y-1 ml-4">
+              <h2 className={H2}>2. Dados coletados</h2>
+              <ul className={LIST}>
                 <li>
-                  <strong>Dados de identificação:</strong> Nome, e-mail
+                  <strong>Dados de contato:</strong> nome, empresa, WhatsApp e, se você informar,
+                  cargo e faixa de área planejada por safra, enviados pelo formulário de piloto.
                 </li>
                 <li>
-                  <strong>Dados sobre a propriedade rural:</strong> Tamanho da fazenda, tipo de
-                  cultivo, localização (apenas estado/região)
+                  <strong>Laudos e arquivos de talhões:</strong> se você nos enviar um laudo de
+                  análise de solo ou um mapa de talhões (por WhatsApp ou e-mail), tratamos o
+                  conteúdo apenas para gerar a análise que você pediu. Você pode enviá-lo sem o
+                  seu nome ou o da fazenda.
                 </li>
                 <li>
-                  <strong>Dados de uso:</strong> Informações sobre como você utiliza nossa
-                  plataforma
+                  <strong>Inscrições anteriores:</strong> e-mail e respostas do questionário de
+                  quem entrou na lista de espera antes desta versão do site.
                 </li>
                 <li>
-                  <strong>Dados técnicos:</strong> Endereço IP, tipo de navegador, dados de acesso
+                  <strong>Dados de uso e técnicos:</strong> páginas visitadas, cliques nos botões
+                  de contato, tipo de navegador e endereço IP, coletados por ferramenta de análise
+                  (PostHog). Os campos do formulário são mascarados nas gravações de sessão.
+                </li>
+                <li>
+                  <strong>Origem do link:</strong> o parâmetro <span className="num">ref</span> da
+                  URL, quando existir, para sabermos qual indicação trouxe você.
                 </li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold font-display text-ink mb-3">
-                3. Finalidade do Tratamento
-              </h2>
-              <p className="mb-2">Utilizamos seus dados para:</p>
-              <ul className="list-disc list-inside space-y-1 ml-4">
-                <li>Fornecer acesso à plataforma de análise de solo e nutrientes</li>
-                <li>Melhorar nossos serviços e funcionalidades</li>
-                <li>Comunicar atualizações e novidades sobre o produto</li>
-                <li>Cumprir obrigações legais e regulamentares</li>
-                <li>Garantir a segurança da plataforma</li>
+              <h2 className={H2}>3. Finalidade do tratamento</h2>
+              <ul className={LIST}>
+                <li>Entrar em contato pelo WhatsApp para combinar o envio e a devolução do laudo</li>
+                <li>Gerar e devolver a análise de calagem e adubação que você pediu</li>
+                <li>Acompanhar o piloto e melhorar o produto</li>
+                <li>Entender se o site cumpre o que promete, sem identificar você nos relatórios</li>
+                <li>Cumprir obrigações legais e garantir a segurança do site</li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold font-display text-ink mb-3">4. Base Legal</h2>
+              <h2 className={H2}>4. Base legal</h2>
               <p>
-                O tratamento de seus dados pessoais está fundamentado no consentimento livre e
-                específico (Art. 7º, I da LGPD) e no legítimo interesse para melhoria dos nossos
-                serviços (Art. 7º, IX da LGPD).
+                Consentimento (Art. 7º, I da LGPD), que você dá ao enviar o formulário ou o laudo;
+                execução de procedimentos preliminares a um contrato, a pedido do titular (Art. 7º,
+                V); e legítimo interesse para medir e melhorar o site (Art. 7º, IX).
               </p>
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold font-display text-ink mb-3">
-                5. Compartilhamento de Dados
-              </h2>
-              <p>
-                Não vendemos, alugamos ou comercializamos seus dados pessoais. Podemos
-                compartilhar informações apenas:
-              </p>
-              <ul className="list-disc list-inside space-y-1 ml-4">
-                <li>Com prestadores de serviços essenciais (hospedagem, processamento)</li>
-                <li>Para cumprimento de obrigações legais</li>
-                <li>Com seu consentimento expresso</li>
+              <h2 className={H2}>5. Compartilhamento</h2>
+              <p className="mb-2">Não vendemos, alugamos ou comercializamos seus dados. Compartilhamos apenas:</p>
+              <ul className={LIST}>
+                <li>Com prestadores essenciais (hospedagem, banco de dados, análise de uso e envio de e-mail de aviso)</li>
+                <li>Para cumprir obrigação legal</li>
+                <li>Com o seu consentimento expresso</li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold font-display text-ink mb-3">6. Segurança dos Dados</h2>
+              <h2 className={H2}>6. Segurança</h2>
               <p>
-                Implementamos medidas técnicas e organizacionais apropriadas para proteger seus
-                dados pessoais contra acesso não autorizado, alteração, divulgação ou destruição,
-                incluindo criptografia, controle de acesso e monitoramento contínuo.
+                O banco de dados aceita leitura e escrita apenas pelo servidor do site, com acesso
+                restrito ao time. Laudos recebidos são usados somente por quem trabalha na sua
+                análise.
               </p>
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold font-display text-ink mb-3">7. Retenção de Dados</h2>
+              <h2 className={H2}>7. Retenção</h2>
               <p>
-                Seus dados serão mantidos pelo tempo necessário para cumprir as finalidades
-                descritas nesta política, respeitando os prazos legais de retenção e seus direitos
-                como titular dos dados.
+                Mantemos os dados pelo tempo necessário às finalidades acima e aos prazos legais.
+                Você pode pedir a exclusão a qualquer momento pelos contatos abaixo.
               </p>
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold font-display text-ink mb-3">8. Seus Direitos</h2>
-              <p className="mb-2">De acordo com a LGPD, você tem direito a:</p>
-              <ul className="list-disc list-inside space-y-1 ml-4">
-                <li>Confirmação da existência de tratamento de dados</li>
-                <li>Acesso aos seus dados pessoais</li>
+              <h2 className={H2}>8. Seus direitos</h2>
+              <ul className={LIST}>
+                <li>Confirmação da existência de tratamento e acesso aos dados</li>
                 <li>Correção de dados incompletos, inexatos ou desatualizados</li>
                 <li>Anonimização, bloqueio ou eliminação de dados desnecessários</li>
                 <li>Portabilidade dos dados</li>
-                <li>Eliminação dos dados tratados com consentimento</li>
-                <li>Revogação do consentimento</li>
+                <li>Eliminação dos dados tratados com consentimento e revogação do consentimento</li>
               </ul>
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold font-display text-ink mb-3">
-                9. Cookies e Tecnologias Similares
-              </h2>
+              <h2 className={H2}>9. Cookies e ferramentas de análise</h2>
               <p>
-                Utilizamos cookies e tecnologias similares para melhorar sua experiência na
-                plataforma, analisar o uso do site e personalizar conteúdo. Você pode gerenciar
-                suas preferências de cookies nas configurações do seu navegador.
+                Usamos cookies e tecnologias similares para medir o uso do site. Você pode
+                gerenciá-los nas configurações do navegador.
               </p>
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold font-display text-ink mb-3">
-                10. Alterações na Política
-              </h2>
+              <h2 className={H2}>10. Alterações</h2>
               <p>
-                Esta Política de Privacidade pode ser atualizada periodicamente. Notificaremos
-                sobre mudanças significativas através do e-mail cadastrado ou por meio de aviso em
-                nossa plataforma.
+                Esta política pode ser atualizada. A data da última atualização fica no topo desta
+                página.
               </p>
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold font-display text-ink mb-3">11. Contato</h2>
-              <p className="mb-2">
-                Para exercer seus direitos ou esclarecer dúvidas sobre esta política, entre em
-                contato:
-              </p>
+              <h2 className={H2}>11. Contato</h2>
               <ul className="space-y-1">
                 <li>
                   <strong>E-mail:</strong> privacidade@agristato.com
@@ -166,24 +156,18 @@ export default function PrivacyPolicy() {
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold font-display text-ink mb-3">
-                12. Autoridade Nacional de Proteção de Dados (ANPD)
-              </h2>
+              <h2 className={H2}>12. Autoridade Nacional de Proteção de Dados (ANPD)</h2>
               <p>
-                Caso não seja possível resolver sua questão conosco, você pode contatar a ANPD
-                através do canal oficial:{" "}
-                <a href="https://www.gov.br/anpd" className="text-forest underline hover:text-forest-deep">
-                  https://www.gov.br/anpd
+                Se não resolvermos sua questão, você pode procurar a ANPD:{" "}
+                <a href="https://www.gov.br/anpd" className="text-forest-700 underline">
+                  gov.br/anpd
                 </a>
               </p>
             </section>
           </div>
 
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-forest hover:text-forest-deep font-semibold font-sans mt-8"
-          >
-            ← Voltar ao início
+          <Link href="/" className="link-arrow mt-8">
+            <span aria-hidden>←</span> Voltar ao início
           </Link>
         </div>
       </main>
