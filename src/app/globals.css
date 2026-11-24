@@ -292,16 +292,6 @@ a, button, [role="button"],
   height: 100%;
 }
 
-/* ── Fixed grain overlay — texture, never on a scrolling container ──────── */
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-}
-
 @media (prefers-reduced-motion: reduce) {
   [data-reveal], .animate-fade-up {
     transition: none !important;

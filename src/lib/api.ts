@@ -43,27 +43,5 @@ export const api = {
       console.error('Error updating user results:', error);
       throw error;
     }
-  },
-
-  async getUserCount(): Promise<number> {
-    try {
-      const response = await fetch('/api/users/count', {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Erro ao buscar contagem');
-      }
-
-      const data = await response.json();
-      return data.count || 0;
-    } catch (error) {
-      console.error('Error getting user count:', error);
-      throw error;
-    }
-  },
+  }
 };

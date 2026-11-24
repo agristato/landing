@@ -8,10 +8,9 @@ interface SuccessModalProps {
   isOpen: boolean;
   onClose: () => void;
   onContinue: () => void;
-  userCount?: number;
 }
 
-export function SuccessModal({ isOpen, onClose, onContinue, userCount = 190 }: SuccessModalProps) {
+export function SuccessModal({ isOpen, onClose, onContinue }: SuccessModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-md" showCloseButton={false}>
@@ -26,18 +25,6 @@ export function SuccessModal({ isOpen, onClose, onContinue, userCount = 190 }: S
             </h2>
             <p className="text-ink/55 font-sans">
               Obrigado por se inscrever! Você receberá em primeira mão todas as novidades sobre o lançamento do Agristato.
-            </p>
-          </div>
-
-          <div className="w-full bg-parchment-200 rounded-lg p-4 text-center">
-            <p className="text-sm text-ink/55 font-sans mb-1">
-              Você é o número
-            </p>
-            <p className="text-2xl font-bold text-forest font-data">
-              #{userCount + 1}
-            </p>
-            <p className="text-sm text-ink/55 font-sans">
-              na lista de espera
             </p>
           </div>
 

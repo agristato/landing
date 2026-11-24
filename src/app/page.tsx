@@ -5,6 +5,7 @@ import { SuccessModal } from "@/components/SuccessModal";
 import { SurveyModal } from "@/components/SurveyModal";
 import { ThankYouModal } from "@/components/ThankYouModal";
 import { api } from "@/lib/api";
+import { formatNumber } from "@/lib/format";
 import { EmailFormData, emailSchema, SurveyFormData } from "@/lib/validations";
 import { User } from "@/types/survey";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -175,7 +176,7 @@ function SoilAnalysisMock() {
           {dose > 0 ? "Dose recomendada de calcário" : "Sem necessidade de calagem"}
         </div>
         <div className="flex items-baseline gap-2">
-          <span className="text-forest font-bold font-data text-3xl">{dose.toFixed(2)}</span>
+          <span className="text-forest font-bold font-data text-3xl">{formatNumber(dose, 2)}</span>
           <span className="text-gold-deep text-sm font-sans font-semibold">t/ha</span>
         </div>
         {dose > 0 && (
@@ -276,7 +277,7 @@ function DashboardMock() {
                   {item.label}
                 </div>
                 <div className="flex items-baseline gap-1 mb-2">
-                  <span className="text-white font-bold font-data text-2xl">{item.value.toFixed(1)}</span>
+                  <span className="text-white font-bold font-data text-2xl">{formatNumber(item.value, 1)}</span>
                   <span className="text-white/50 text-[10px] font-sans">mmolc</span>
                 </div>
                 <div className="h-1.5 bg-black/20 rounded-full overflow-hidden">
@@ -377,8 +378,6 @@ export default function Home() {
   const [showDuplicateEmailModal, setShowDuplicateEmailModal] = useState(false);
   const [duplicateEmail, setDuplicateEmail] = useState("");
   const [currentUser, setCurrentUser] = useState<User | null>(null);
-  const [userCount, setUserCount] = useState(0);
-  const [isLoadingCount, setIsLoadingCount] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Scroll-reveal via IntersectionObserver (never a raw scroll listener)
@@ -396,22 +395,6 @@ export default function Home() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
-
-  const updateUserCount = async () => {
-    try {
-      setIsLoadingCount(true);
-      const count = await api.getUserCount();
-      setUserCount(count + 189);
-    } catch {
-      setUserCount(189);
-    } finally {
-      setIsLoadingCount(false);
-    }
-  };
-
-  useEffect(() => {
-    updateUserCount();
   }, []);
 
   // Separate form instances prevent errors bleeding between Hero and CTA forms
@@ -460,21 +443,18 @@ export default function Home() {
     setShowSuccessModal(false);
     setCurrentUser(null);
     resetAll();
-    updateUserCount();
   };
 
   const handleCloseSurveyModal = () => {
     setShowSurveyModal(false);
     setCurrentUser(null);
     resetAll();
-    updateUserCount();
   };
 
   const handleCloseThankYouModal = () => {
     setShowThankYouModal(false);
     setCurrentUser(null);
     resetAll();
-    updateUserCount();
   };
 
   const handleSurveyComplete = async (surveyData: SurveyFormData) => {
@@ -584,7 +564,7 @@ export default function Home() {
             <div className="space-y-8">
               <div data-reveal className="inline-flex items-center gap-2 px-3 py-1.5 bg-gold/15 border border-gold/30 rounded-full">
                 <span className="font-data text-gold text-xs tracking-wide">
-                  Pré-lançamento, 31 Julho 2026
+                  Para consultorias e empresas que planejam a safra
                 </span>
               </div>
 
@@ -594,20 +574,13 @@ export default function Home() {
                   <span className="text-gold">em uma dose só.</span>
                 </h1>
                 <p className="text-lg text-white/70 leading-relaxed font-sans max-w-lg">
-                  Calagem, gessagem e adubação com as fórmulas do Boletim IAC 100 e da EMBRAPA
-                  Cerrados, para até 20 mil talhões.
+                  Calagem e adubação por talhão, com as fórmulas do Boletim IAC 100 e cada passo
+                  do cálculo à vista.
                 </p>
               </div>
 
               <div className="space-y-3">
                 <EmailForm onSubmit={handleSubmit(onEmailSubmit)} isLoading={isLoading} errors={errors} register={register} />
-                {isLoadingCount ? (
-                  <div className="w-40 h-4 bg-white/10 rounded animate-pulse" />
-                ) : (
-                  <p className="text-white/50 text-sm font-sans">
-                    <span className="font-bold text-gold font-data">{userCount}</span> fazendas já na lista
-                  </p>
-                )}
               </div>
             </div>
 
@@ -646,9 +619,9 @@ export default function Home() {
           <div className="grid gap-3">
             {[
               { before: "Copia e cola laudo do laboratório na planilha", after: "Upload do arquivo, dados prontos em segundos" },
-              { before: "Calcula dose de calcário manualmente, talhão a talhão", after: "O sistema aplica a fórmula V% para até 20 mil talhões por vez" },
+              { before: "Calcula dose de calcário manualmente, talhão a talhão", after: "Dose por talhão para a fazenda inteira de uma vez, pela fórmula V%" },
               { before: "Sem visibilidade do Ca e Mg após a colheita", after: "Dashboard projeta o saldo de nutrientes por safra" },
-              { before: "Consulta preço do CEASA em planilhas separadas", after: "Radar de Cotação cruza preço, tendência e janela de plantio" },
+              { before: "Monta a lista de compra à parte, em outra planilha", after: "Lista de compra com custo, a partir do preço que você informa" },
             ].map((row, i) => (
               <div key={row.before} data-reveal data-delay={String((i % 4) + 1)} className="grid md:grid-cols-2 gap-3">
                 <div className="bg-status-bad/5 border border-status-bad/20 rounded-xl p-4">
@@ -687,11 +660,11 @@ export default function Home() {
         <div className="max-w-7xl mx-auto space-y-16">
           <div data-reveal className="max-w-3xl space-y-4">
             <h2 className="text-3xl lg:text-5xl font-display font-extrabold text-ink leading-tight">
-              Duas ferramentas, <span className="text-forest">o vocabulário que você já usa.</span>
+              Análise de Solo, <span className="text-forest">o vocabulário que você já usa.</span>
             </h2>
             <p className="text-ink/55 text-lg font-sans leading-relaxed">
               Nada de jargão de startup. Cada número na tela é um termo que você já vê no laudo do
-              laboratório ou no boletim da CEASA.
+              laboratório.
             </p>
           </div>
 
@@ -700,112 +673,26 @@ export default function Home() {
             <div data-reveal className="grid lg:grid-cols-2 gap-10 items-start">
               <div className="space-y-5">
                 <h3 className="text-2xl font-display font-extrabold text-ink">
-                  Análise de Solo: calagem, gessagem e adubação com fonte citada
+                  Análise de Solo: calagem e adubação com fonte citada
                 </h3>
                 <p className="text-ink/55 text-sm leading-relaxed font-sans">
                   V1% e V2%, CTC, PRNT, NC por saturação, alumínio ou o máximo entre os dois, pela
-                  metodologia IAC ou Cerrados. Tipo de calcário recomendado (calcítico ou dolomítico),
-                  gessagem por textura de solo (Sousa e Lobato, EMBRAPA Cerrados 2004) e adubação de
-                  P e K (ERP/CFSEMG) para 27 culturas cadastradas.
+                  metodologia do Boletim IAC 100. Tipo de calcário recomendado (calcítico ou
+                  dolomítico) e adubação de P e K (ERP/CFSEMG) para 27 culturas cadastradas.
                 </p>
                 <StepRow steps={["Importe o CSV/XLSX", "Defina a timeline de 18 meses", "Receba dose, custo e trilha auditável"]} />
                 <div className="flex flex-wrap gap-2 pt-2">
-                  {[
-                    { label: "Calagem", available: true },
-                    { label: "Macronutrientes P e K", available: true },
-                    { label: "Gessagem", available: true },
-                    { label: "Rateio por safra", available: true },
-                    { label: "Mapa de fertilidade", available: false },
-                    { label: "Micronutrientes", available: false },
-                  ].map((pill) => (
+                  {["Calagem", "Macronutrientes P e K", "Rateio por safra"].map((label) => (
                     <span
-                      key={pill.label}
-                      className={`text-[10px] font-sans font-bold px-2 py-0.5 rounded-full border uppercase tracking-wide ${
-                        pill.available
-                          ? "bg-status-good/10 border-status-good/30 text-status-good"
-                          : "bg-parchment-200 border-parchment-300 text-ink/40"
-                      }`}
+                      key={label}
+                      className="text-[10px] font-sans font-bold px-2 py-0.5 rounded-full border uppercase tracking-wide bg-status-good/10 border-status-good/30 text-status-good"
                     >
-                      {pill.label}, {pill.available ? "disponível" : "em breve"}
+                      {label}
                     </span>
                   ))}
                 </div>
               </div>
               <SoilAnalysisMock />
-            </div>
-          </div>
-
-          {/* ── Radar de Cotação ─────────────────────────────── */}
-          <div id="radar" data-reveal className="bg-forest-night rounded-2xl border border-white/10 p-8 lg:p-10 relative overflow-hidden">
-            <div className="absolute inset-0 bg-furrow-pattern pointer-events-none" />
-            <div className="relative z-10 grid lg:grid-cols-2 gap-10 items-start">
-              <div className="space-y-5">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-2xl font-display font-extrabold text-white">
-                    Radar de Cotação: preço, tendência e janela de plantio
-                  </h3>
-                  <span className="px-2 py-0.5 bg-gold/20 border border-gold/40 text-gold text-[10px] font-bold rounded-full uppercase tracking-wide font-sans">
-                    Novo
-                  </span>
-                </div>
-                <p className="text-white/60 text-sm leading-relaxed font-sans">
-                  Preços diários da CEASA desde 2015 (46 unidades, 48 produtos) e volumes mensais do
-                  SIMAB desde 2021 (30 unidades, 530 produtos). O ranking de oportunidades cruza
-                  produto, mercado e data de plantio, e mostra o motivo de cada posição.
-                </p>
-                <StepRow onDark steps={["Selecione produto e região", "Veja o ranking de oportunidades", "Compare e decida"]} />
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {["Cotações CEASA", "Projeção de preços", "Ranking de oportunidades", "Comparação justificada"].map(
-                    (label) => (
-                      <span
-                        key={label}
-                        className="text-[10px] font-sans font-bold px-2 py-0.5 rounded-full border uppercase tracking-wide bg-white/10 border-white/20 text-white/80"
-                      >
-                        {label}, disponível
-                      </span>
-                    ),
-                  )}
-                </div>
-              </div>
-
-              {/* Price mock */}
-              <div className="grid grid-cols-1 gap-3">
-                <div className="bg-gold/10 border border-gold/30 rounded-xl p-5 flex items-start gap-4">
-                  <div className="w-8 h-8 rounded bg-gold/25 flex items-center justify-center flex-shrink-0 font-data text-gold text-sm font-bold">
-                    1
-                  </div>
-                  <div>
-                    <div className="text-gold text-xs font-bold uppercase tracking-wider font-sans mb-1">
-                      Tomate, CEAGESP
-                    </div>
-                    <div className="text-white font-bold font-data text-lg">R$ 4,80/kg, alta</div>
-                    <div className="text-white/50 text-sm font-sans mt-1">
-                      Maior preço esperado e tendência de alta clara, mesmo com risco médio.
-                    </div>
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-white/5 rounded-xl p-4 border border-white/10">
-                    <div className="text-white/50 text-xs font-sans mb-1">Batata, CEASA MG</div>
-                    <div className="text-white font-bold font-data text-xl">R$ 2,90/kg</div>
-                    <div className="text-[#7fd19f] text-xs font-data mt-1 font-semibold">+3,2% vs média</div>
-                  </div>
-                  <div className="bg-white/5 rounded-xl p-4 border border-white/10">
-                    <div className="text-white/50 text-xs font-sans mb-1">Tomate, CEAGESP</div>
-                    <div className="text-white font-bold font-data text-xl">R$ 4,80/kg</div>
-                    <div className="text-[#ef8a95] text-xs font-data mt-1 font-semibold">-1,1% vs média</div>
-                  </div>
-                </div>
-                <div className="bg-white/5 rounded-xl p-4 border border-white/10">
-                  <div className="text-white/50 text-xs font-sans mb-2 uppercase tracking-wider">
-                    Comparação
-                  </div>
-                  <div className="text-white/70 text-sm font-sans leading-relaxed">
-                    Tomate em CEAGESP à frente: maior preço esperado e tendência de alta clara. Para
-                    menor risco, Batata em CEASA MG é a opção mais estável do trio.
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -885,18 +772,16 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-parchment-300 border border-parchment-300 rounded-2xl overflow-hidden">
+          <div className="grid sm:grid-cols-3 gap-px bg-parchment-300 border border-parchment-300 rounded-2xl overflow-hidden">
             {[
               { value: "268", label: "Testes automatizados", sub: "domínio, aplicação e API" },
-              { value: "IAC 100", label: "Metodologia de calagem", sub: "Boletim IAC 100 e EMBRAPA Cerrados" },
-              { value: "4", label: "Algoritmos de previsão", sub: "validados contra numpy/statsmodels" },
-              { value: "2015", label: "Dados CEASA desde", sub: "46 unidades, 48 produtos" },
+              { value: "IAC 100", label: "Metodologia de calagem", sub: "Boletim IAC 100" },
               { value: "20.000", label: "Amostras por lote", sub: "em uma única chamada" },
             ].map((item, i) => (
               <div
                 key={item.label}
                 data-reveal
-                data-delay={String((i % 5) + 1)}
+                data-delay={String((i % 3) + 1)}
                 className="bg-white p-6 space-y-2 border-t-2 border-gold"
               >
                 <div className="text-2xl font-data font-bold text-forest">{item.value}</div>
@@ -926,13 +811,6 @@ export default function Home() {
 
           <div className="max-w-xl mx-auto space-y-3">
             <EmailForm onSubmit={handleSubmitCta(onEmailSubmit)} isLoading={isLoading} errors={errorsCta} register={registerCta} />
-            {isLoadingCount ? (
-              <div className="w-48 h-4 bg-white/10 rounded animate-pulse mx-auto" />
-            ) : (
-              <p className="text-white/50 text-sm font-sans">
-                <span className="font-bold text-gold font-data">{userCount}</span> fazendas já garantiram seu lugar
-              </p>
-            )}
           </div>
         </div>
       </section>
@@ -947,8 +825,8 @@ export default function Home() {
                 <span className="font-logo font-bold text-lg text-white tracking-tight">Agristato</span>
               </div>
               <p className="text-white/50 text-sm leading-relaxed font-sans max-w-xs">
-                Análise de solo e inteligência de mercado para agricultura de precisão, com fórmulas
-                citadas, não caixas-pretas.
+                Recomendação de calagem e adubação por talhão, com fórmulas citadas, não
+                caixas-pretas.
               </p>
             </div>
 
@@ -957,7 +835,6 @@ export default function Home() {
               <ul className="space-y-2.5">
                 {[
                   { label: "Análise de Solo", href: "#analise-solo" },
-                  { label: "Radar de Cotação", href: "#radar" },
                   { label: "Validação", href: "#validacao" },
                   { label: "Lista de espera", href: "#lista-espera" },
                 ].map((item) => (
@@ -998,7 +875,6 @@ export default function Home() {
           posthog.capture("survey_opened");
           setShowSurveyModal(true);
         }}
-        userCount={userCount}
       />
       <SurveyModal isOpen={showSurveyModal} onClose={handleCloseSurveyModal} onComplete={handleSurveyComplete} />
       <ThankYouModal isOpen={showThankYouModal} onClose={handleCloseThankYouModal} />
