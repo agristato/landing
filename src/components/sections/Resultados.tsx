@@ -8,7 +8,7 @@ const TABS = [
     sentence: "Cada talhão colorido pela dose de calcário recomendada, direto no mapa da fazenda.",
     panel: (
       <>
-        <FarmMap maxHeight={330} />
+        <FarmMap maxHeight={400} />
         <div style={{ paddingTop: 12 }}>
           <Legend />
         </div>

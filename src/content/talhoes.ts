@@ -13,16 +13,24 @@ export type Talhao = {
   ctc: number; // mmolc/dm³
   ca: number;
   mg: number;
-  points: string; // polígono no viewBox 600x400
+  points: string; // polígono no VIEWBOX
   label: [number, number];
 };
 
+// Fazenda de demonstração (KML do Google Maps + laudo gerado em demo-assets/).
+export const VIEWBOX = "0 0 546 548";
+export const VIEWBOX_W = 546;
+export const VIEWBOX_H = 548;
+
 export const TALHOES: Talhao[] = [
-  { id: "A-01", cultura: "Soja", area: 82.4, v1: 48, v2: 60, ctc: 65, ca: 19, mg: 9.4, points: "26,31 192,26 186,221 32,220", label: [109, 124] },
-  { id: "A-02", cultura: "Milho", area: 64.0, v1: 35, v2: 70, ctc: 80, ca: 17, mg: 8.8, points: "205,25 323,32 328,221 198,220", label: [263, 125] },
-  { id: "B-01", cultura: "Soja", area: 120.5, v1: 72, v2: 60, ctc: 60, ca: 27, mg: 12.8, points: "333,30 577,29 571,222 339,217", label: [455, 125] },
-  { id: "B-02", cultura: "Trigo", area: 47.3, v1: 41, v2: 60, ctc: 70, ca: 17.5, mg: 8.7, points: "27,235 207,230 201,334 33,333", label: [117, 283] },
-  { id: "C-01", cultura: "Algodão", area: 95.1, v1: 52, v2: 70, ctc: 65, ca: 20.5, mg: 10.3, points: "222,229 569,236 574,334 215,333", label: [395, 283] },
+  { id: "T01", cultura: "Soja", area: 44.0, v1: 48, v2: 60, ctc: 65, ca: 19, mg: 9.4, points: "37,188 144,222 202,38 90,14", label: [119, 115] },
+  { id: "T02", cultura: "Milho", area: 46.2, v1: 35, v2: 70, ctc: 80, ca: 17, mg: 8.8, points: "144,222 251,254 313,60 202,38", label: [228, 144] },
+  { id: "T03", cultura: "Soja", area: 48.5, v1: 72, v2: 60, ctc: 60, ca: 27, mg: 12.8, points: "251,254 359,289 420,83 313,60", label: [336, 172] },
+  { id: "T04", cultura: "Trigo", area: 51.7, v1: 41, v2: 60, ctc: 70, ca: 17.5, mg: 8.7, points: "359,289 465,323 532,107 420,83", label: [445, 200] },
+  { id: "T05", cultura: "Algodão", area: 51.8, v1: 52, v2: 70, ctc: 65, ca: 20.5, mg: 10.3, points: "402,534 465,323 359,289 293,503", label: [380, 413] },
+  { id: "T06", cultura: "Soja", area: 53.5, v1: 58, v2: 60, ctc: 75, ca: 27, mg: 13.4, points: "293,503 359,289 251,254 183,469", label: [271, 379] },
+  { id: "T07", cultura: "Milho", area: 52.2, v1: 30, v2: 70, ctc: 85, ca: 15.5, mg: 8.1, points: "144,222 76,434 183,469 251,254", label: [164, 345] },
+  { id: "T08", cultura: "Soja", area: 32.5, v1: 66, v2: 60, ctc: 70, ca: 28.5, mg: 14.1, points: "37,188 14,261 48,323 76,434 144,222", label: [92, 300] },
 ];
 
 export function nc(t: Pick<Talhao, "v1" | "v2" | "ctc">, prnt = PRNT): number {

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { LaudoCta } from "@/components/LaudoCta";
-import { FarmMap, Legend, ResultCard } from "@/components/product/Product";
+import { ResultStrip } from "@/components/product/Product";
 import { TALHOES, AREA_TOTAL } from "@/content/talhoes";
 import { diego, offer } from "@/content/site";
 import { formatNumber } from "@/lib/format";
@@ -47,14 +47,17 @@ export function Hero() {
                 </span>
               </div>
               <div className="hero-window-body">
-                <FarmMap selected="A-02" />
-                <div style={{ padding: "12px 16px" }}>
-                  <Legend />
-                </div>
+                <Image
+                  src="/app-mapa-talhoes.webp"
+                  alt="Mapa da fazenda no Agristato: oito talhões sobre imagem de satélite, coloridos pelo teor de cálcio do laudo"
+                  width={1444}
+                  height={1235}
+                  sizes="(min-width: 1024px) 600px, 92vw"
+                  priority
+                  className="block h-auto w-full"
+                />
               </div>
-            </div>
-            <div className="hero-card" data-edge-free>
-              <ResultCard t={TALHOES[1]} />
+              <ResultStrip t={TALHOES[6]} />
             </div>
           </div>
         </div>

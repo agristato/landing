@@ -3,6 +3,7 @@
 import { formatNumber } from "@/lib/format";
 import {
   AREA_TOTAL,
+  VIEWBOX,
   FAIXA_COR,
   FAIXA_TEXTO,
   PRECO_CALCARIO,
@@ -31,13 +32,13 @@ export function Legend({ onDark = false }: { onDark?: boolean }) {
 export function FarmMap({ selected, className = "", maxHeight }: { selected?: string; className?: string; maxHeight?: number }) {
   return (
     <svg
-      viewBox="0 0 600 400"
+      viewBox={VIEWBOX}
       role="img"
       aria-label="Mapa de talhões coloridos pela dose de calcário recomendada"
       className={className}
       style={{ display: "block", width: "100%", height: "auto", maxHeight }}
     >
-      <rect width="600" height="400" fill="#eef4f0" />
+      <rect width="100%" height="100%" fill="#eef4f0" />
       {TALHOES.map((t) => {
         const dose = nc(t);
         const f = faixa(dose);
@@ -55,7 +56,7 @@ export function FarmMap({ selected, className = "", maxHeight }: { selected?: st
               x={t.label[0]}
               y={t.label[1] - 4}
               textAnchor="middle"
-              fontSize="28"
+              fontSize="26"
               fontWeight="600"
               fill={f === "sem" ? "#fff" : "#0f1a14"}
               fontFamily="var(--font-geist-sans), sans-serif"
@@ -71,7 +72,7 @@ export function FarmMap({ selected, className = "", maxHeight }: { selected?: st
               fill={f === "sem" ? "#fff" : "#0f1a14"}
               fontFamily="var(--font-geist-mono), monospace"
             >
-              {dose > 0 ? `${formatNumber(dose, 2)} t/ha` : "sem calagem"}
+              {dose > 0 ? `${formatNumber(dose, 2)} t/ha` : "sem cal."}
             </text>
           </g>
         );
@@ -97,6 +98,22 @@ export function ResultCard({ t }: { t: Talhao }) {
           {formatNumber(dose, 2)} <span style={{ fontSize: 14, fontWeight: 400 }}>t/ha</span>
         </span>
       </div>
+    </div>
+  );
+}
+
+export function ResultStrip({ t }: { t: Talhao }) {
+  const dose = nc(t);
+  return (
+    <div className="loop-card hide-sm" style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 16, padding: "14px 16px", borderTop: "1px solid var(--line)", fontSize: 14 }}>
+      <span className="loop-row t-label">{t.id} · {t.cultura}</span>
+      <span className="loop-row num" style={{ color: "var(--ink-2)" }}>V2% desejado {t.v2}%</span>
+      <span className="loop-row" style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
+        <span style={{ fontWeight: 500 }}>Calcário</span>
+        <span className="num" style={{ fontSize: 20, fontWeight: 600, color: "var(--accent)" }}>
+          {formatNumber(dose, 2)} <span style={{ fontSize: 14, fontWeight: 400 }}>t/ha</span>
+        </span>
+      </span>
     </div>
   );
 }
@@ -258,11 +275,11 @@ export function UploadPanel() {
 }
 
 export function MapPanel() {
-  const sel = TALHOES[1];
+  const sel = TALHOES[6];
   return (
     <div data-ui className="frame-app" style={{ width: "100%" }}>
       <div data-ui className="frame-app__bar"><span>Mapa da fazenda</span><span className="num">{formatNumber(AREA_TOTAL, 1)} ha</span></div>
-      <FarmMap selected={sel.id} />
+      <FarmMap selected={sel.id} maxHeight={260} />
       <div style={{ padding: "12px 16px" }}><Legend /></div>
     </div>
   );
