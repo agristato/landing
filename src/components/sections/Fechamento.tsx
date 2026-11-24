@@ -16,7 +16,7 @@ export function Fechamento() {
               <span className="block">A gente devolve a análise.</span>
             </h2>
             <p className="t-lead" style={{ color: "#d5e2d9" }}>
-              O Diego vai te chamar no WhatsApp em até {offer.responseDays} dia útil para combinar o envio do
+              Nosso time vai te chamar no WhatsApp em até {offer.responseDays} dia útil para combinar o envio do
               laudo. {offer.free}
             </p>
             <div>

@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { offer } from "@/content/site";
 import { setReferrer, trackLead } from "@/lib/analytics";
 import { AREAS, CARGOS, pilotSchema, type PilotFormData } from "@/lib/validations";
 
@@ -52,7 +53,7 @@ export function PilotForm() {
       <div role="status" className="card" style={{ padding: 28, background: "rgba(255,255,255,0.08)", borderColor: "rgba(255,255,255,0.2)", boxShadow: "none" }}>
         <h3 className="t-h3">Recebemos.</h3>
         <p className="t-body mt-2" style={{ color: "#d5e2d9" }}>
-          O Diego vai te chamar no WhatsApp em até 1 dia útil para combinar o envio do laudo.
+          Nosso time vai te chamar no WhatsApp em até {offer.responseDays} dia útil para combinar o envio do laudo.
         </p>
       </div>
     );

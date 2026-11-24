@@ -36,7 +36,7 @@ export const conferencia: null | {
 } = null;
 
 export const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") ?? "";
-export const waMessage = "Oi Diego, vi o Agristato e quero enviar um laudo";
+export const waMessage = "Oi, vi o Agristato e quero enviar um laudo";
 
 export function waHref(location: string): string | null {
   if (!whatsappNumber) return null;

@@ -70,6 +70,7 @@
   --padt: 96px;
   --padb: 56px;
   --t-lead: 18px;
+  --problem: #b41c2b;
   --t-h2: clamp(28px, 3.3vw, 46px);
   --display-tracking: -0.03em;
 
@@ -488,6 +489,9 @@ select.input { appearance: auto; background-color: #fff; color: #0f1a14; }
 @media (max-width: 639px) { .map-dose { display: none; } }
 /* declaração da dor: título gigante e parágrafos (mesmo desenho de antes) */
 .dor__type { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(56px, 12.5vw, 208px); line-height: 0.98; letter-spacing: -0.04em; margin: 0; color: var(--ink); text-wrap: balance; max-width: 13ch; }
+/* o momento colore as palavras em <strong> com --accent: aqui, o vermelho do problema */
+.dor { --accent: var(--problem); }
+.dor__type strong { font-weight: inherit; color: var(--problem); }
 .dor__sub { margin-top: var(--s-6); max-width: 52ch; font-size: var(--t-lead); line-height: 1.5; color: var(--muted); }
 @media (max-width: 639px) { .dor__type { font-size: clamp(48px, 16vw, 96px); } }
 @media (min-width: 1024px) { .hero-window .frame-app__bar { padding-right: 48px; } }

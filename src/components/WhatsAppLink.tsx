@@ -3,7 +3,7 @@
 import { waHref } from "@/content/site";
 import { trackCta, type CtaLocation } from "@/lib/analytics";
 
-// Botão secundário "Falar com o Diego no WhatsApp". Sem número configurado
+// Botão secundário "Falar com o time no WhatsApp". Sem número configurado
 // (NEXT_PUBLIC_WHATSAPP_NUMBER), não renderiza.
 export function WhatsAppLink({ location }: { location: CtaLocation }) {
   const href = waHref(location);
@@ -16,7 +16,7 @@ export function WhatsAppLink({ location }: { location: CtaLocation }) {
       className="btn btn--secondary"
       onClick={() => trackCta(location, "whatsapp")}
     >
-      Falar com o Diego no WhatsApp
+      Falar com o time no WhatsApp
     </a>
   );
 }
