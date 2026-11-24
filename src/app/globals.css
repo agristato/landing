@@ -486,8 +486,10 @@ select.input { appearance: auto; background-color: #fff; color: #0f1a14; }
 
 /* mapa: abaixo de 640 px só o código do talhão (a dose fica na cor e na legenda) */
 @media (max-width: 639px) { .map-dose { display: none; } }
-/* declaração da dor (word-highlight): frase grande, mais larga que o padrão do momento */
-[data-moment="word-highlight"] .mo-wh__text { font-size: clamp(30px, 4.1vw, 60px); line-height: 1.14; max-width: 1080px; }
+/* declaração da dor: título gigante e parágrafos (mesmo desenho de antes) */
+.dor__type { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(56px, 12.5vw, 208px); line-height: 0.98; letter-spacing: -0.04em; margin: 0; color: var(--ink); text-wrap: balance; max-width: 13ch; }
+.dor__sub { margin-top: var(--s-6); max-width: 52ch; font-size: var(--t-lead); line-height: 1.5; color: var(--muted); }
+@media (max-width: 639px) { .dor__type { font-size: clamp(48px, 16vw, 96px); } }
 @media (min-width: 1024px) { .hero-window .frame-app__bar { padding-right: 48px; } }
 
 /* celular: o hero cabe na primeira tela (texto, botões lado a lado e a janela do produto) */
