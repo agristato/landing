@@ -9,7 +9,8 @@ import { formatNumber } from "@/lib/format";
 export function Hero() {
   return (
     <section id="topo" className="section has-furrow" style={{ "--h": 1, "--padb": "40px" } as CSSProperties}>
-            <div className="wrap grid items-start gap-10 lg:grid-cols-12 lg:gap-x-6">
+            <div className="wrap">
+        <div className="hero-text grid items-start gap-10 lg:grid-cols-12 lg:gap-x-6">
         <div data-enter className="grid content-start gap-6 lg:col-span-5">
           <p className="eyebrow w-fit">Para consultorias e empresas que planejam a safra</p>
           <h1 className="t-h1-hero">Calagem e adubação por talhão, pelo Boletim IAC&nbsp;100</h1>
@@ -56,6 +57,7 @@ export function Hero() {
               <ResultCard t={TALHOES[1]} />
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>

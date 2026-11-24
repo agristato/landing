@@ -53,10 +53,10 @@ export function ResultTabs({ tabs }: { tabs: Tab[] }) {
           tabIndex={0}
           className="mt-6 grid gap-6 lg:grid-cols-12 lg:gap-x-6"
         >
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-5">
             <p className="t-lead" style={{ color: "#d5e2d9" }}>{t.sentence}</p>
           </div>
-          <div data-ui className="frame-app lg:col-span-8" style={{ padding: 20 }}>
+          <div data-ui className="frame-app lg:col-span-7" style={{ padding: 20 }}>
             {t.panel}
           </div>
         </div>

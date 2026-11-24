@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { PilotForm } from "@/components/PilotForm";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
@@ -8,7 +7,7 @@ import { offer } from "@/content/site";
 // linha 2, links e legal.
 export function Fechamento() {
   return (
-    <footer id="contato" className="section ground-deep site-footer has-furrow-flip" style={{ "--h": 1, "--padt": "96px" } as React.CSSProperties}>
+    <footer id="contato" className="section ground-deep site-footer closing has-furrow-flip" style={{ "--h": 1, "--padt": "96px" } as React.CSSProperties}>
       <div className="wrap grid gap-10">
         <div id="enviar" className="grid items-start gap-10 lg:grid-cols-12 lg:gap-x-6" style={{ scrollMarginTop: "var(--nav)" }}>
           <div className="grid content-start gap-5 lg:col-span-5">
@@ -31,10 +30,7 @@ export function Fechamento() {
 
         <div className="grid gap-8 md:grid-cols-12 md:gap-x-6" style={{ borderTop: "1px solid var(--line)", paddingTop: 24 }}>
           <div className="grid content-start gap-3 md:col-span-5">
-            <div className="flex items-center gap-2.5">
-              <Image src="/logo-white.svg" alt="" width={32} height={32} className="h-8 w-8" />
-              <span className="font-logo text-lg font-bold tracking-tight text-white" translate="no">Agristato</span>
-            </div>
+            <span className="font-logo text-lg font-bold tracking-tight text-white" translate="no">Agristato</span>
             <p className="t-small" style={{ color: "#a9c0b0", maxWidth: "36ch" }}>
               Recomendação de calagem e adubação por talhão, com fórmulas citadas e não caixas-pretas.
             </p>

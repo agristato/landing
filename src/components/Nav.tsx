@@ -15,8 +15,11 @@ const LINKS = [
 export function Nav() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="site-nav">
+    <header className="site-nav nav">
       <div className="wrap" style={{ height: "var(--nav)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
+        <a href="#conteudo" className="skip-link">
+          Pular para o conteúdo
+        </a>
         <a href="#topo" className="inline-flex min-h-11 items-center gap-2.5" aria-label="Agristato, início">
           <Image src="/logo.svg" alt="" width={32} height={32} className="h-8 w-8" />
           <span className="font-logo text-xl font-bold tracking-tight text-forest-700" translate="no">
