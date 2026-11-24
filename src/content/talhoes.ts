@@ -18,11 +18,11 @@ export type Talhao = {
 };
 
 export const TALHOES: Talhao[] = [
-  { id: "A-01", cultura: "Soja", area: 82.4, v1: 48, v2: 60, ctc: 64, ca: 28, mg: 12, points: "20,24 196,16 220,148 34,170", label: [118, 92] },
-  { id: "A-02", cultura: "Milho", area: 64.0, v1: 35, v2: 70, ctc: 81, ca: 18, mg: 8, points: "238,18 408,30 392,156 258,148", label: [326, 92] },
-  { id: "B-01", cultura: "Soja", area: 120.5, v1: 72, v2: 60, ctc: 58, ca: 52, mg: 22, points: "424,34 584,58 566,190 408,164", label: [496, 118] },
-  { id: "B-02", cultura: "Trigo", area: 47.3, v1: 41, v2: 60, ctc: 70, ca: 22, mg: 9, points: "34,190 246,164 270,340 50,360", label: [152, 268] },
-  { id: "C-01", cultura: "Algodão", area: 95.1, v1: 52, v2: 70, ctc: 66, ca: 30, mg: 11, points: "288,174 566,212 544,384 306,342", label: [426, 288] },
+  { id: "A-01", cultura: "Soja", area: 82.4, v1: 48, v2: 60, ctc: 65, ca: 19, mg: 9.4, points: "26,31 192,26 186,221 32,220", label: [109, 124] },
+  { id: "A-02", cultura: "Milho", area: 64.0, v1: 35, v2: 70, ctc: 80, ca: 17, mg: 8.8, points: "205,25 323,32 328,221 198,220", label: [263, 125] },
+  { id: "B-01", cultura: "Soja", area: 120.5, v1: 72, v2: 60, ctc: 60, ca: 27, mg: 12.8, points: "333,30 577,29 571,222 339,217", label: [455, 125] },
+  { id: "B-02", cultura: "Trigo", area: 47.3, v1: 41, v2: 60, ctc: 70, ca: 17.5, mg: 8.7, points: "27,235 207,230 201,334 33,333", label: [117, 283] },
+  { id: "C-01", cultura: "Algodão", area: 95.1, v1: 52, v2: 70, ctc: 65, ca: 20.5, mg: 10.3, points: "222,229 569,236 574,334 215,333", label: [395, 283] },
 ];
 
 export function nc(t: Pick<Talhao, "v1" | "v2" | "ctc">, prnt = PRNT): number {

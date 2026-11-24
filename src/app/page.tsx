@@ -14,7 +14,7 @@ import { Resultados } from "@/components/sections/Resultados";
 /*
  * Deal da skill design-taste-frontend (kind: software), 24/11/2026:
  *   hero    collage  (janela do produto cortada pela moldura, um cartão de resultado)
- *   momentos letters-assemble (Dor, statement) + pinned-chapters (Como funciona)
+ *   momentos word-highlight (Dor, statement) + pinned-chapters (Como funciona)
  *   ritmo   uma faixa escura (Resultados), fechamento em forest-deep
  * Telas a 1440x900: hero 1, dor 1, quem fez 1, como funciona 2, resultados 1,
  * confiança 1, piloto 1, perguntas 1, fechamento 1.

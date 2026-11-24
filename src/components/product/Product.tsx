@@ -156,15 +156,15 @@ export function NutrientBars() {
           <span className="num" style={{ fontWeight: 600 }}>{t.id}</span>
           <div>
             <div className="num t-label" style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
-              <span>Ca</span><span>{formatNumber(t.ca, 0)} mmolc/dm³</span>
+              <span>Ca</span><span>{formatNumber(t.ca, 1)} mmolc/dm³</span>
             </div>
-            <Bar value={t.ca} max={60} color={st(t.ca, 25, 15)} />
+            <Bar value={t.ca} max={40} color={st(t.ca, 20, 14)} />
           </div>
           <div>
             <div className="num t-label" style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
-              <span>Mg</span><span>{formatNumber(t.mg, 0)} mmolc/dm³</span>
+              <span>Mg</span><span>{formatNumber(t.mg, 1)} mmolc/dm³</span>
             </div>
-            <Bar value={t.mg} max={25} color={st(t.mg, 10, 6)} />
+            <Bar value={t.mg} max={20} color={st(t.mg, 9, 6)} />
           </div>
         </div>
       ))}
