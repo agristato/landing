@@ -201,7 +201,7 @@ export function CostRank() {
   const max = FONTES_P[FONTES_P.length - 1].porKg;
   return (
     <div style={{ display: "grid", gap: 14 }}>
-      <p className="t-label">Custo por kg de P₂O₅, com os preços que você informa</p>
+      <p className="t-label">Custo por kg de P₂O₅ · preços da CONAB</p>
       {FONTES_P.map((f, i) => (
         <div key={f.nome} style={{ display: "grid", gridTemplateColumns: "28px 1fr auto", gap: 12, alignItems: "center" }}>
           <span className="num" style={{ fontWeight: 600, color: i === 0 ? "var(--accent)" : "var(--muted)" }}>{i + 1}º</span>
@@ -292,13 +292,13 @@ export function PurchasePanel() {
   const total = itens.reduce((s, i) => s + i.qtd * i.preco, 0);
   return (
     <div data-ui className="frame-app" style={{ width: "100%" }}>
-      <div data-ui className="frame-app__bar"><span>Lista de compra</span><span className="chip">Preço informado por você</span></div>
+      <div data-ui className="frame-app__bar"><span>Lista de compra</span><span className="chip">Preços da CONAB</span></div>
       <div style={{ padding: 20, display: "grid", gap: 14 }}>
         {itens.map((i) => (
           <div key={i.nome} className="num" style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: 8, alignItems: "baseline" }}>
             <span style={{ fontFamily: "var(--font-text)", fontWeight: 500 }}>{i.nome}</span>
             <span style={{ fontWeight: 600 }}>{formatNumber(i.qtd, 1)} {i.un}</span>
-            <span className="t-small" style={{ fontFamily: "var(--font-text)" }}>R$ {formatNumber(i.preco, 2)} por tonelada</span>
+            <span className="t-small" style={{ fontFamily: "var(--font-text)" }}>R$ {formatNumber(i.preco, 2)} por tonelada · CONAB</span>
             <span className="t-small">R$ {formatNumber(i.qtd * i.preco, 2)}</span>
           </div>
         ))}

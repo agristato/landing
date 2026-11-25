@@ -22,6 +22,10 @@ const FAQ = [
     a: "A metodologia é a do Boletim IAC 100, publicado para o estado de São Paulo. Se a sua região usa outra referência, fale com a gente.",
   },
   {
+    q: "De onde vêm os preços dos fertilizantes?",
+    a: "Da CONAB. O Agristato busca os preços de insumos de cada estado e os atualiza automaticamente. Se você tem uma cotação melhor, informe o seu preço.",
+  },
+  {
     q: "Quanto custa?",
     a: offer.priceLine,
   },

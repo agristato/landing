@@ -1,10 +1,9 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { LaudoCta } from "@/components/LaudoCta";
-import { ResultStrip } from "@/components/product/Product";
-import { TALHOES, AREA_TOTAL } from "@/content/talhoes";
+import { MapScale, MapSummary, TalhaoDataCard } from "@/components/product/MapCards";
+import { TALHOES } from "@/content/talhoes";
 import { diego, offer } from "@/content/site";
-import { formatNumber } from "@/lib/format";
 
 export function Hero() {
   return (
@@ -39,25 +38,23 @@ export function Hero() {
 
         <div data-enter-art className="lg:col-span-6 lg:col-start-7">
           <div className="hero-art">
-            <div className="hero-window hero__window frame-app" data-edge-free>
-              <div className="frame-app__bar">
-                <span>Mapa da fazenda · safra 26/27</span>
-                <span className="num">
-                  {TALHOES.length} talhões · {formatNumber(AREA_TOTAL, 1)} ha
-                </span>
-              </div>
-              <div className="hero-window-body">
-                <Image
-                  src="/app-mapa-talhoes.webp"
-                  alt="Mapa da fazenda no Agristato: oito talhões sobre imagem de satélite, coloridos pelo teor de cálcio do laudo"
-                  width={1444}
-                  height={1235}
-                  sizes="(min-width: 1024px) 600px, 92vw"
-                  priority
-                  className="block h-auto w-full"
-                />
-              </div>
-              <ResultStrip t={TALHOES[6]} />
+            <div className="hero-stage hero__window" data-edge-free>
+              <Image
+                src="/mapa-fazenda-hd.webp"
+                alt="Mapa interpolado da fazenda: oito talhões sobre imagem de satélite, coloridos de vermelho a verde"
+                fill
+                priority
+                sizes="(min-width: 1024px) 1200px, 520px"
+                quality={85}
+                className="hero-stage__img"
+              />
+              <span className="map-pin" aria-hidden>
+                <i />
+                <b>{TALHOES[6].id}</b>
+              </span>
+              <MapSummary />
+              <MapScale />
+              <TalhaoDataCard t={TALHOES[6]} />
             </div>
           </div>
         </div>
