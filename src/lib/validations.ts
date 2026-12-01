@@ -1,47 +1,29 @@
 import { z } from "zod";
 
-export const emailSchema = z.object({
-  email: z.string().email("Por favor, insira um email válido"),
+export const CARGOS = ["Agrônomo(a)", "Gestor(a) ou diretor(a)", "Consultor(a)", "Outro"] as const;
+export const AREAS = ["Até 2.000 ha", "2.000 a 10.000 ha", "Acima de 10.000 ha"] as const;
+
+const phoneDigits = (v: string) => v.replace(/\D/g, "");
+
+export const pilotSchema = z.object({
+  nome: z.string().trim().min(2, "Escreva seu nome").max(120, "Nome longo demais"),
+  empresa: z.string().trim().min(2, "Escreva o nome da empresa").max(160, "Nome longo demais"),
+  whatsapp: z
+    .string()
+    .trim()
+    .refine((v) => {
+      const n = phoneDigits(v).length;
+      return n >= 10 && n <= 13;
+    }, "Escreva o WhatsApp com DDD, por exemplo 11 91234-5678"),
+  cargo: z.string().max(60).optional(),
+  area: z.string().max(40).optional(),
+  // honeypot: pessoas não preenchem, robôs sim
+  website: z.string().max(0).optional(),
 });
 
-export const surveySchema = z
-  .object({
-    userProfile: z.enum(["producer", "consultant", "agronomist", "other"]),
-    customProfile: z.string().optional(),
-    farmSize: z.enum(["<500ha", "500-2000ha", "2000-10000ha", ">10000ha"]),
-    mainCrops: z.array(z.string()).min(1, "Selecione pelo menos uma cultura"),
-    customCrops: z.string().optional(),
-    currentSoftware: z.enum([
-      "spreadsheets",
-      "external_consultant",
-      "no_other",
-      "commercial_software",
-    ]),
-    customSoftware: z.string().optional(),
-    mainChallenge: z.enum(["cost", "logistics", "field_confidence", "time_shortage", "other"]),
-    customChallenge: z.string().optional(),
-    pilotInterest: z.enum(["interested", "prefer_wait"]),
-  })
-  .refine(
-    (data) => {
-      // If "other" is selected for userProfile, customProfile is required
-      if (data.userProfile === "other" && !data.customProfile) {
-        return false;
-      }
-      // If "commercial_software" is selected, customSoftware is required
-      if (data.currentSoftware === "commercial_software" && !data.customSoftware) {
-        return false;
-      }
-      // If "other" is selected for mainChallenge, customChallenge is required
-      if (data.mainChallenge === "other" && !data.customChallenge) {
-        return false;
-      }
-      return true;
-    },
-    {
-      message: "Por favor, preencha todos os campos obrigatórios",
-    },
-  );
+export type PilotFormData = z.infer<typeof pilotSchema>;
 
-export type EmailFormData = z.infer<typeof emailSchema>;
-export type SurveyFormData = z.infer<typeof surveySchema>;
+export function normalizePhone(v: string): string {
+  const d = phoneDigits(v);
+  return d.length <= 11 ? `55${d}` : d;
+}
