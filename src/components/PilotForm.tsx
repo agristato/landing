@@ -83,6 +83,21 @@ export function PilotForm() {
         {err("empresa")}
       </div>
       <div className="field">
+        <label htmlFor="email">E-mail</label>
+        <input
+          id="email"
+          className="input"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          spellCheck={false}
+          placeholder="nome@empresa.com.br…"
+          {...a11y("email")}
+          {...register("email")}
+        />
+        {err("email")}
+      </div>
+      <div className="field">
         <label htmlFor="whatsapp">WhatsApp</label>
         <input
           id="whatsapp"

@@ -8,6 +8,12 @@ const phoneDigits = (v: string) => v.replace(/\D/g, "");
 export const pilotSchema = z.object({
   nome: z.string().trim().min(2, "Escreva seu nome").max(120, "Nome longo demais"),
   empresa: z.string().trim().min(2, "Escreva o nome da empresa").max(160, "Nome longo demais"),
+  email: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .max(254, "E-mail longo demais")
+    .email("Escreva um e-mail válido, por exemplo nome@empresa.com.br"),
   whatsapp: z
     .string()
     .trim()

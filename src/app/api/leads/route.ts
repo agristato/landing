@@ -71,6 +71,7 @@ export async function POST(request: NextRequest) {
   const lead = {
     nome: d.nome,
     empresa: d.empresa,
+    email: d.email,
     whatsapp: normalizePhone(d.whatsapp),
     cargo: d.cargo || null,
     area_faixa: d.area || null,

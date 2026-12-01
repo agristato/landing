@@ -4,6 +4,7 @@ create table if not exists public.pilot_leads (
   created_at   timestamptz not null default now(),
   nome         text not null,
   empresa      text not null,
+  email        text not null,
   whatsapp     text not null,
   cargo        text,
   area_faixa   text,
@@ -16,5 +17,10 @@ alter table public.pilot_leads enable row level security;
 revoke all on table public.pilot_leads from anon, authenticated;
 
 -- Conferência diária manual: leads ainda sem contato.
--- select created_at, nome, empresa, whatsapp, cargo, area_faixa, ref
+-- select created_at, nome, empresa, email, whatsapp, cargo, area_faixa, ref
 --   from public.pilot_leads where contacted_at is null order by created_at;
+
+-- Se a tabela já tiver sido criada sem a coluna email (versão anterior deste
+-- arquivo), o `create table if not exists` acima não altera nada; isto garante
+-- a coluna. Leads antigos ficam com email nulo.
+alter table public.pilot_leads add column if not exists email text;
